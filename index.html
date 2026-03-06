@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Avaliação de Candidatos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+        color: #333;
+        line-height: 1.5;
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 40px;
+        background-color: #fff;
+        box-sizing: border-box;
+      }
+
+      /* Cover Page Styles */
+      .cover-page {
+        height: 900px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border: 2px solid #2e7d32;
+        padding: 40px;
+        margin-bottom: 50px;
+        page-break-after: always;
+        position: relative;
+      }
+
+      .cover-page::before {
+        content: '';
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        border: 1px solid #1565c0;
+      }
+
+      .report-title {
+        font-size: 36px;
+        font-weight: 700;
+        color: #2e7d32;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .report-subtitle {
+        font-size: 24px;
+        font-weight: 400;
+        color: #1565c0;
+        margin-bottom: 60px;
+      }
+
+      .report-meta {
+        margin-top: auto;
+        font-size: 16px;
+        color: #666;
+      }
+
+      .report-date {
+        font-weight: bold;
+        color: #333;
+        margin-top: 10px;
+      }
+
+      /* General Styles */
+      h1,
+      h2,
+      h3 {
+        color: #2e7d32;
+      }
+
+      h2 {
+        border-bottom: 2px solid #2e7d32;
+        padding-bottom: 10px;
+        margin-top: 40px;
+        margin-bottom: 20px;
+        font-size: 24px;
+      }
+
+      h3 {
+        color: #1565c0;
+        font-size: 18px;
+        margin-top: 25px;
+        margin-bottom: 15px;
+      }
+
+      p {
+        margin-bottom: 15px;
+        text-align: justify;
+      }
+
+      /* Methodology Section */
+      .criteria-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .criteria-item {
+        background-color: #f5f5f5;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-left: 5px solid #1565c0;
+        border-radius: 4px;
+      }
+
+      .criteria-weight {
+        font-weight: bold;
+        color: #1565c0;
+        float: right;
+      }
+
+      .scale-info {
+        background-color: #e8f5e9;
+        padding: 15px;
+        border-radius: 4px;
+        margin-top: 20px;
+        border: 1px solid #c8e6c9;
+      }
+
+      /* Badges */
+      .badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: bold;
+        color: #fff;
+        text-transform: uppercase;
+      }
+
+      .badge-high {
+        background-color: #2e7d32;
+      }
+      .badge-medium {
+        background-color: #f9a825;
+        color: #fff;
+      }
+      .badge-low {
+        background-color: #c62828;
+      }
+
+      /* Candidate Analysis */
+      .candidate-card {
+        border: 1px solid #ddd;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      .candidate-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+      }
+
+      .candidate-name {
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      .candidate-score {
+        font-size: 18px;
+        font-weight: bold;
+        color: #2e7d32;
+      }
+
+      .candidate-details ul {
+        padding-left: 20px;
+        margin: 0;
+      }
+
+      .candidate-details li {
+        margin-bottom: 5px;
+      }
+
+      /* Table Styles */
+      .ranking-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 30px;
+        font-size: 13px;
+      }
+
+      .ranking-table th,
+      .ranking-table td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: center;
+      }
+
+      .ranking-table th {
+        background-color: #2e7d32;
+        color: white;
+        font-weight: bold;
+        vertical-align: middle;
+      }
+
+      .ranking-table .col-name {
+        text-align: left;
+        width: 20%;
+      }
+
+      .ranking-table .col-location {
+        text-align: left;
+        width: 15%;
+      }
+
+      /* Row Coloring */
+      .row-top {
+        background-color: #e8f5e9;
+      }
+      .row-mid {
+        background-color: #fffde7;
+      }
+      .row-low {
+        background-color: #ffebee;
+      }
+
+      .score-cell {
+        font-weight: bold;
+      }
+
+      .final-score {
+        font-weight: 900;
+        font-size: 14px;
+      }
+
+      /* Print Utilities */
+      @media print {
+        body {
+          padding: 0;
+        }
+        .cover-page {
+          height: 100vh;
+          margin: 0;
+          border: none;
+        }
+        .cover-page::before {
+          display: none;
+        }
+        .candidate-card {
+          break-inside: avoid;
+        }
+        h2 {
+          break-after: avoid;
+        }
+        .ranking-table {
+          break-inside: auto;
+        }
+        tr {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body style="">
+    <!-- Cover Page -->
+    <div class="cover-page">
+      <div class="report-title">RELATÓRIO DE AVALIAÇÃO DE CANDIDATOS</div>
+      <div class="report-subtitle">Processo Seletivo - Pesquisador em Produção Vegetal</div>
+
+      <div style="margin: 40px 0">
+        <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path>
+          <path d="M8.5 8.5v.01"></path>
+          <path d="M16 16v.01"></path>
+          <path d="M12 12v.01"></path>
+        </svg>
+      </div>
+
+      <div class="report-meta">
+        <p>Confidencial</p>
+        <div class="report-date">Março 2026</div>
+      </div>
+    </div>
+
+    <!-- Executive Summary -->
+    <h2 id="sumario">1. Sumário Executivo</h2>
+    <p>
+      Este relatório apresenta a análise detalhada e o ranking dos <strong>20 candidatos</strong> participantes do processo seletivo para
+      a posição de Pesquisador em Produção Vegetal. O processo de avaliação baseou-se em uma metodologia rigorosa,
+      ponderando quatro critérios estratégicos definidos para a posição.
+    </p>
+    <p>
+      O objetivo foi identificar profissionais com alta aderência técnica, capacidade multidisciplinar e viabilidade
+      logística para atuação, com ênfase especial na proximidade com o polo de Cruz das Almas, BA. A análise resultou em
+      <strong>6 candidatos classificados com "Alta Aderência"</strong>, demonstrando excelente alinhamento com os requisitos do cargo.
+    </p>
+
+    <!-- Methodology -->
+    <h2 id="metodologia">2. Metodologia de Avaliação</h2>
+    <p>
+      A classificação dos candidatos foi realizada através de uma matriz de decisão ponderada, utilizando os seguintes
+      critérios e pesos:
+    </p>
+
+    <ul class="criteria-list">
+      <li class="criteria-item">
+        <strong>Critério 1: Experiência em Fruticultura e Mandiocultura</strong>
+        <span class="criteria-weight">Peso: 20%</span>
+        <div style="font-size: 0.9em; margin-top: 5px; color: #555">
+          Avaliação da trajetória técnica e científica específica nestas culturas.
+        </div>
+      </li>
+      <li class="criteria-item">
+        <strong>Critério 2: Formação em Produção Vegetal</strong>
+        <span class="criteria-weight">Peso: 15%</span>
+        <div style="font-size: 0.9em; margin-top: 5px; color: #555">
+          Nível acadêmico e especialização (Mestrado/Doutorado) na área.
+        </div>
+      </li>
+      <li class="criteria-item">
+        <strong>Critério 3: Proximidade com Cruz das Almas, BA</strong>
+        <span class="criteria-weight">Peso: 30%</span>
+        <div style="font-size: 0.9em; margin-top: 5px; color: #555">
+          Viabilidade logística e conexão regional (Recôncavo Baiano).
+        </div>
+      </li>
+      <li class="criteria-item">
+        <strong>Critério 4: Experiência Multidisciplinar</strong>
+        <span class="criteria-weight">Peso: 35%</span>
+        <div style="font-size: 0.9em; margin-top: 5px; color: #555">
+          Atuação em Pesquisa, Negócios, Mercados, Transferência de Tecnologia e TI.
+        </div>
+      </li>
+    </ul>
+
+    <div class="scale-info">
+      <strong>Escala de Classificação (Aderência):</strong>
+      <div style="margin-top: 10px; display: flex; gap: 15px">
+        <span class="badge badge-high">Alta Aderência: ≥ 6.0</span>
+        <span class="badge badge-medium">Média Aderência: 4.5 - 5.9</span>
+        <span class="badge badge-low">Baixa Aderência: &lt; 4.5</span>
+      </div>
+    </div>
+
+    <!-- Candidate Analysis -->
+    <h2 id="analise">3. Análise Individual dos Candidatos</h2>
+
+    <h3>TOP 6 - ALTA ADERÊNCIA</h3>
+
+    <div class="candidate-card" style="border-left: 5px solid #2e7d32">
+      <div class="candidate-header">
+        <span class="candidate-name">1. Jamile da Silva Oliveira</span>
+        <span class="candidate-score">7.35 pts</span>
+      </div>
+      <div class="candidate-details">
+        <ul>
+          <li><strong>Localização:</strong> Luís Eduardo Magalhães, BA / Planaltina, DF</li>
+          <li><strong>Formação:</strong> Doutora em Agronomia (UnB, 2014-2018) com foco em Recursos Genéticos de Passiflora. Mestre em Recursos Genéticos Vegetais pela UFRB - Cruz das Almas (2012-2014). Graduada em Agronomia pela UNEB (2006-2011).</li>
+          <li><strong>Experiência em Fruticultura:</strong> Pesquisadora Agrocinco/Embrapa Cerrados desde 2019, especialista em maracujá e pitaya. Inventora das cultivares BRS 'Luz do Cerrado' e 'Lua do Cerrado' (Pitaya, 2022). Professora de Fruticultura Tropical e Melhoramento Genético Vegetal no Centro Universitário Arnaldo Horácio Ferreira.</li>
+          <li><strong>Mandiocultura:</strong> Participou como examinadora de banca sobre diversidade genética em acessos de mandioca em Angola (2018, UFRB).</li>
+          <li><strong>Multidisciplinaridade:</strong> Gestão em Agronegócios, Gestão Empresarial, Gestão Industrial. Expertise em software Alelo para gerenciamento de germoplasma. Validação agronômica e mercadológica de genótipos experimentais. Autora do livro "Pitaya: 200 formas de usar em receitas doces e salgadas" (2023).</li>
+          <li><strong>Publicações Relevantes:</strong> Múltiplos artigos sobre melhoramento de Passiflora, marcadores moleculares (ISSR, RAPD, SNPs) e caracterização de germoplasma.</li>
+          <li><strong>Status:</strong> <span class="badge badge-high">ALTA ADERÊNCIA</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="candidate-card" style="border-left: 5px solid #2e7d32">
+      <div class="candidate-header">
+        <span class="candidate-name">2. Renato Lima Dantas</span>
+        <span class="candidate-score">6.75 pts</span>
+      </div>
+      <div class="candidate-details">
+        <ul>
+          <li><strong>Localização:</strong> João Pessoa, PB</li>
+          <li><strong>Formação:</strong> Doutor em Agronomia (UFPB, 2012-2015) com período sanduíche na Texas A&amp;M University. Mestre em Agronomia pela UFPB (2010-2012). Pós-Doutorado em Ciência e Tecnologia de Alimentos (UFPB, 2016-2017). Graduado em Agronomia pela UFPB (2005-2010).</li>
+          <li><strong>Experiência em Fruticultura:</strong> Coordenador do projeto NATIFRUTA focado em frutas nativas (cajá, mangaba, jabuticaba, umbu). Ampla experiência em pós-colheita de abacaxi (Pérola, Vitória, Gold), manga (Tommy Atkins, Palmer, Keitt), tangerina (Ponkan, Dancy), uva Isabel e citros. Coordenador do Curso de Agronomia das Faculdades Nova Esperança (2025-Atual). Professor de Fruticultura e Tecnologia Pós-Colheita.</li>
+          <li><strong>Mandiocultura:</strong> Uso extensivo de fécula de mandioca em recobrimentos biodegradáveis para conservação pós-colheita de frutas. Projetos: "Qualidade de Manga Tommy Atkins recoberta com fécula de mandioca", "Recobrimento à base de amido de mandioca na conservação de banana".</li>
+          <li><strong>Multidisciplinaridade:</strong> Coordenador do Comitê de Ética em Pesquisa (CEP) da FACENE/FAMENE (2021-Atual). Professor voluntário de Informática para Agronomia e Ciências Biológicas (UFPB, 2016). Projetos sobre inovação e agregação de valor na cadeia produtiva. Diagnóstico socioeconômico de agricultura familiar na Paraíba e Pernambuco.</li>
+          <li><strong>Publicações Relevantes:</strong> "Impact of cassava starch-alginate based coatings during pineapple storage" (Journal of Food Quality, 2021), estudos sobre compostos bioativos de Cactaceae do semiárido.</li>
+          <li><strong>Status:</strong> <span class="badge badge-high">ALTA ADERÊNCIA</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="candidate-card" style="border-left: 5px solid #2e7d32">
+      <div class="candidate-header">
+        <span class="candidate-name">3. Thamyres Yara Lima Evangelista</span>
+        <span class="candidate-score">6.40 pts</span>
+      </div>
+      <div class="candidate-details">
+        <ul>
+          <li><strong>Localização:</strong> Bom Jesus, PI</li>
+          <li><strong>Formação:</strong> Doutora em Ciências Agrárias (UFPI-CPCE, 2021-2024, Bolsista CAPES) com tese sobre "Sazonalidade climática e épocas de poda na fenologia, fisiologia e produção de videiras cultivadas no semiárido piauiense". Mestre em Fitotecnia (UFPI-CPCE, 2017-2019, Bolsista FAPEPI) com dissertação sobre "Manejo de figueira sob sistema de poda intensiva no Vale do Gurguéia - Piauí". Graduada em Agronomia pela UFPI-CPCE (2012-2017). Técnica em Agropecuária pelo IFMA - Campus Codó (2009-2011).</li>
+          <li><strong>Experiência em Fruticultura:</strong> Professora Substituta da UFPI-CPCE (09/2019-09/2021 e 10/2024-10/2026). Membro do Grupo de Estudos de Fruticultura (FRUTAGRO). Projetos: Caracterização agronômica, fenológica e físico-química de cultivares de videira (em andamento); Implantação e avaliação da Bananeira Prata Catarina; Implantação e avaliação da Goiaba Paluma; Aceroleira em Currais-PI; Fertilizantes orgânicos na produção de mudas de Acerola; Cultivo de Figueira sob sistema de poda drástica. Estágios de docência em Fruticultura (Manga e Goiaba).</li>
+          <li><strong>Mandiocultura:</strong> Nenhuma experiência específica identificada.</li>
+          <li><strong>Multidisciplinaridade:</strong> Consultora em JK Consultoria Agrícola e Produza Consultoria Agrícola. Formação em Empreendedorismo (EMBRAPA, 2022), Maratona Crédito Rural na Prática (2020), Iniciando um Pequeno Grande Negócio (SEBRAE, 2009), Propriedade Intelectual (SENAI, 2011). Elaboração de projetos para captação de recursos subsidiados (GMC, 2020). TI: Informática Aplicada (144h, 2011), Excel Básico (2016), GNSS-GPS-GLONASS (2016). Revisora do periódico Comunicata Scientiae.</li>
+          <li><strong>Publicações Relevantes:</strong> "Climatic potential, phenology, and thermal needs of vines" (Bragantia, 2025), "Agronomic characterization of acerola tree genotypes" (Ciência Rural, 2024), "Pruning and Fruit Thinning of Psidium guajava cv. Paluma" (Agriculture, 2023), "Fig tree phenology and productivity in intensive pruning" (Fruits, 2021).</li>
+          <li><strong>Status:</strong> <span class="badge badge-high">ALTA ADERÊNCIA</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="candidate-card" style="border-left: 5px solid #2e7d32">
+      <div class="candidate-header">
+        <span class="candidate-name">4. Marlon Jocimar Rodrigues da Silva</span>
+        <span class="candidate-score">6.65 pts</span>
+      </div>
+      <div class="candidate-details">
+        <ul>
+          <li><strong>Localização:</strong> Petrolina, PE</li>
+          <li><strong>Formação:</strong> Doutor em Agronomia/Horticultura (UNESP, 2015-2018). Mestre em Agronomia/Horticultura (UNESP, 2013-2015). Pós-Doutorado (UNESP, 2018-2020) com foco em Fitotecnia e estatística multivariada. Graduado em Agronomia pela UNEB (2008-2013).</li>
+          <li><strong>Experiência em Fruticultura:</strong> Auditor Fiscal Federal Agropecuário no MAPA (2025-Atual). Anteriormente Fiscal Estadual Agropecuário (ADAGRO-PE, 2021-2025). Técnico de campo no programa AgroNordeste do SENAR (2020-2021) em Assistência Técnica e Gerencial para agricultores familiares em Senhor do Bonfim, BA. Expertise em viticultura (uvas), cacaueiro, bananeira, umbuzeiro, goiabeira e caquizeiro. Pesquisa sobre porta-enxertos, compostos bioativos, fenologia e produção.</li>
+          <li><strong>Mandiocultura:</strong> Nenhuma experiência específica identificada.</li>
+          <li><strong>Multidisciplinaridade:</strong> 36 artigos científicos publicados. Participação em projetos financiados pela FAPESP, CNPq e FAPESB. Transferência de tecnologia através do SENAR e ministração de cursos de jardinagem e agroecologia para comunidades rurais (Programa Chapéu de Palha Mulher). Dias de campo em fruticultura. Formação em análise estatística multivariada e metodologias analíticas (HPLC).</li>
+          <li><strong>Publicações Relevantes:</strong> "Grape juices produced from new hybrid varieties" (Food Chemistry, 2019), "Phytochemical profile of Brazilian grapes" (PLoS One, 2022).</li>
+          <li><strong>Status:</strong> <span class="badge badge-high">ALTA ADERÊNCIA</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="candidate-card" style="border-left: 5px solid #2e7d32">
+      <div class="candidate-header">
+        <span class="candidate-name">5. Aline Pinto dos Santos</span>
+        <span class="candidate-score">6.20 pts</span>
+      </div>
+      <div class="candidate-details">
+        <ul>
+          <li><strong>Localização:</strong> Bayer Corporation (Vínculo acadêmico Bahia - UESC)</li>
+          <li><strong>Formação:</strong> Doutora em Produção Vegetal (UESC, Ilhéus-BA, 2019-2023) com foco em melhoramento de plantas e biotecnologia. Mestre em Produção Vegetal (UESC, 2017-2019) com pesquisas em citogenética e híbridos de Passiflora. Graduada em Engenharia Florestal pela UFRB (formação complementar não especificada no contexto).</li>
+          <li><strong>Experiência em Fruticultura:</strong> Pesquisadora Associada na Bayer (2024-Atual) focada em desenvolvimento de grãos com resistência a herbicidas e insetos. Especialista no gênero Passiflora (maracujá), incluindo mestrado sobre híbridos de Passiflora vitifolia vs. Passiflora hatschbachii. Registrou a cultivar ornamental 'UESC Lamepiana' (maracujá) no MAPA (2024). Experiência em cultura de tecidos, citogenética e indução de poliploidia.</li>
+          <li><strong>Mandiocultura:</strong> Nenhuma experiência específica identificada.</li>
+          <li><strong>Multidisciplinaridade:</strong> Gestão de projetos para desenvolvimento de grãos comerciais com resistência a herbicidas e insetos. Planejamento operacional de cruzamentos em casa de vegetação e campo. Experiência internacional (participou do projeto Be World Read na República Dominicana). Modelos estatísticos/mistos em genética vegetal. Avaliação de testes clonais de espécies florestais e seleção de genótipos por modelos mistos. Conhecimento em Software CAD (curso básico, 2012).</li>
+          <li><strong>Publicações Relevantes:</strong> "Karyotype and fluorescent banding in the interspecific F1 hybrid Passiflora Lamepiana" (2025), "Grafting of Jequitibá-rosa for Hybridization Orchard Assembling" (2025), "Genetic diversity and selection gains in progeny tests of tropical forest species" (2024).</li>
+          <li><strong>Status:</strong> <span class="badge badge-high">ALTA ADERÊNCIA</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="candidate-card" style="border-left: 5px solid #2e7d32">
+      <div class="candidate-header">
+        <span class="candidate-name">6. Rafael Santiago da Costa</span>
+        <span class="candidate-score">6.00 pts</span>
+      </div>
+      <div class="candidate-details">
+        <ul>
+          <li><strong>Localização:</strong> Ceará (CAGECE)</li>
+          <li><strong>Formação:</strong> Doutor em Agronomia/Fitotecnia (UFC, 2020-2024) com tese sobre adubação foliar de cajueiro BRS 226. Mestre em Fitotecnia (UFC, 2018-2020) com pesquisa em feijão-caupi. Especialista em Gestão de Recursos Hídricos, Ambientais e Energéticos (UNILAB, 2023-2025). Graduado em Agronomia pela UNILAB (2013-2018). Técnico em Agronegócio (SENAR/CE, 2016-2017).</li>
+          <li><strong>Experiência em Fruticultura:</strong> Engenheiro Agrônomo e Gestor de Projetos Sustentáveis na GEPED/CAGECE (Companhia de Água e Esgoto do Ceará). Pesquisa na Embrapa Agroindústria Tropical focada em frutíferas de importância econômica: mamão, melão e cajueiro. Projetos: "Adubação foliar no desenvolvimento e aspectos fisiológicos, nutricionais e produtivos do cajueiro BRS 226" (2021-2024), "Crescimento e fisiologia de mudas de mamão" (2019), "Reúso do lodo de ETA para desenvolvimento de espécies frutíferas" (citrus: laranja, limão, tangerina).</li>
+          <li><strong>Mandiocultura:</strong> Participou de projeto/relatório "A produção de mandioca como meio de preservação dos costumes e do conhecimento tradicional na comunidade de Lagoa de São João, Aracoiaba–Ce" (2017).</li>
+          <li><strong>Multidisciplinaridade:</strong> Gestor de Projetos Sustentáveis envolvendo economia circular e reúso de resíduos na agricultura. Técnico em Agronegócio. Cursos SEBRAE em Planejamento Financeiro (APF) e Gestão Integrada Empresarial (GEI, 2014). Experiência com Economia Solidária. Participação na organização do V Congresso Nacional de Feijão-Caupi e I Jornada ECOPET. Formação profissionalizante em Informática (120h) e Informática Avançada (40h).</li>
+          <li><strong>Publicações Relevantes:</strong> Diversos artigos sobre ecofisiologia, manejo de solo, biofertilizantes e irrigação com águas salinas.</li>
+          <li><strong>Status:</strong> <span class="badge badge-high">ALTA ADERÊNCIA</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>CANDIDATOS 7-12 (MÉDIA ADERÊNCIA)</h3>
+    <p>
+      Este grupo apresenta competências técnicas sólidas, mas possui limitações em critérios específicos, principalmente
+      geográficos ou de experiência direta com as culturas-alvo.
+    </p>
+
+    <ul>
+      <li>
+        <strong>7. Thiago Alberto Ortiz (5.85):</strong> Professor Titular (UNIPAR). PhD Fitotecnia (UEL) com PostDoc em Lisboa. Forte em fruticultura (pitaia, morango, lichia, goiaba, mamão). Projeto com biofilmes de mandioca. Value Creation Wheel (Portugal), 54+ textos técnicos, AI (SeedMetrics). Sediado no PR.
+      </li>
+      <li>
+        <strong>8. Washington Benevenuto de Lima (5.50):</strong> Pesquisador INSA/MCTI e Perito Federal Territorial (INCRA). PhD Engenharia Agrícola (UFCG). Especialização em Geoprocessamento. Fruticultura: umbuzeiro, mamão, melão. Mandiocultura: Manipeba (Manihot sp). R programming, Open Foris, 2 patentes (INPI, 2024). Sediado na PB.
+      </li>
+      <li>
+        <strong>9. Juliano Quarteroli Silva (5.45):</strong> Especialista Agropecuário CATI/SAA-SP. PhD Fitotecnia (ESALQ/USP). Forte em citricultura e seringueira. Revisor Rev. Bras. Fruticultura. Professor de Citricultura e Fruticultura. Sediado em SP.
+      </li>
+      <li>
+        <strong>10. Alexandre M. R. F. Jardim (5.40):</strong> Pesquisador UNESP Rio Claro. Mestrado Produção Vegetal (UFRPE/UAST). Expertise em Data Science/R, software DataMetProcess. Pesquisa: goiaba (microaspersão), videira, Manihot glaziovii. SEBRAE negócios. Sediado em SP.
+      </li>
+      <li>
+        <strong>11. Gabriel Soares Miranda (5.25):</strong> Doutorando UnB. Especialista em mirtilo (cv. Biloxi) e maracujá. Transferência de tecnologia (curso internacional mirtilo), mídia (TV, Agro Nacional). Técnicas comercialização para agricultura familiar. Sediado no DF.
+      </li>
+      <li>
+        <strong>12. Gustavo dos Santos Cotrim (5.05):</strong> Perfil EXCEPCIONAL em TI: Graduado Ciência da Computação (2024), Cientista de Dados (TCS), Gerente Projetos (Vale S.A). Mestrado Agronomia. Foco em soja (Embrapa). Sem experiência em fruticultura/mandiocultura.
+      </li>
+    </ul>
+
+    <h3>CANDIDATOS 13-20 (MÉDIA-BAIXA E BAIXA ADERÊNCIA)</h3>
+    <p>
+      Candidatos com formações robustas, porém com menor alinhamento aos critérios específicos de localização ou
+      culturas (fruticultura/mandiocultura).
+    </p>
+
+    <ul>
+      <li><strong>13. Alessandro Sabino da Silva (4.80):</strong> Analista de dados/Coord. TI (Campo Soluções, MT). Mestrado Fitotecnia (ESALQ). Pesquisa: controle de doenças em mamão, tuberosas (Dioscorea). Geotecnologia.</li>
+      <li>
+        <strong>14. Fabricio Moreira Sobreira (4.75):</strong> Docente IFC Araquari, SC. PhD Fitotecnia (UFV). Fruticultura (banana, PIF), mandioquinha-salsa. 100+ publicações, consultoria, INCAPER.
+      </li>
+      <li><strong>15. Felipe Augusto Alves Brige (4.65):</strong> Professor UnB (Brasília, DF). PhD Agronomia (UnB). Foco em cafeicultura, tutor SENAR fruticultura.</li>
+      <li><strong>16. Mariana Aguiar Silva (4.30):</strong> Professora UNA Catalão, GO. PhD Produção Vegetal (UFG). Alguma fruticultura (frutas nativas), microbiologia agrícola.</li>
+      <li>
+        <strong>17. Flávia Constantino Meirelles (4.10):</strong> Supervisora Desenvolvimento Mercado (TIMAC Agro, SP). PhD Produção Vegetal (UNESP). R programming. Foco em grandes culturas (arroz, milho, feijão).
+      </li>
+      <li><strong>18. Joana Graciela Hanauer (3.90):</strong> Extensionista Rural Emater/RS (Passo Fundo, RS). PhD Agronomia (UFSM). Fruticultura (SENAR), mandiocultura (modelagem). Foco: agrometeorologia.</li>
+      <li><strong>19. Leandro Barbosa Pimenta (3.90):</strong> Técnico Embrapa GO. PhD Agronomia (UFG). Foco: arroz irrigado. Cursos: Agropecuária Digital, Gestão (FGV).</li>
+      <li><strong>20. Luiz Gustavo Moretti de Souza (3.45):</strong> Pós-Doc UNESP Botucatu, SP. PhD Agricultura (UNESP). Foco: soja, microbiologia do solo, FBN. Commodity/vendas.</li>
+    </ul>
+
+    <!-- Ranking Table -->
+    <h2 id="ranking">4. Tabela de Ranking Final</h2>
+    <p>A tabela abaixo consolida as pontuações de todos os <strong>20 candidatos</strong> em cada critério.</p>
+
+    <table class="ranking-table">
+      <thead>
+        <tr>
+          <th style="width: 5%">#</th>
+          <th class="col-name">Candidato</th>
+          <th>C1: Frutas/ Mandioca<br>(20%)</th>
+          <th>C2: Prod. Vegetal<br>(15%)</th>
+          <th>C3: Proximidade<br>(30%)</th>
+          <th>C4: Multidisc.<br>(35%)</th>
+          <th>Nota Final</th>
+          <th>Aderência</th>
+          <th class="col-location">Local Atual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Top 6 - Alta Aderência -->
+        <tr class="row-top">
+          <td>1</td>
+          <td class="col-name">Jamile da Silva Oliveira</td>
+          <td>7.0</td>
+          <td>9.0</td>
+          <td>6.0</td>
+          <td>8.0</td>
+          <td class="final-score">7.35</td>
+          <td><span class="badge badge-high">Alta</span></td>
+          <td class="col-location">LEM, BA / DF</td>
+        </tr>
+        <tr class="row-top">
+          <td>2</td>
+          <td class="col-name">Renato Lima Dantas</td>
+          <td>8.0</td>
+          <td>8.0</td>
+          <td>5.0</td>
+          <td>7.0</td>
+          <td class="final-score">6.75</td>
+          <td><span class="badge badge-high">Alta</span></td>
+          <td class="col-location">João Pessoa, PB</td>
+        </tr>
+        <tr class="row-top">
+          <td>3</td>
+          <td class="col-name">Thamyres Y. L. Evangelista</td>
+          <td>8.0</td>
+          <td>8.0</td>
+          <td>5.0</td>
+          <td>6.0</td>
+          <td class="final-score">6.40</td>
+          <td><span class="badge badge-high">Alta</span></td>
+          <td class="col-location">Bom Jesus, PI</td>
+        </tr>
+        <tr class="row-top">
+          <td>4</td>
+          <td class="col-name">Marlon J. R. da Silva</td>
+          <td>7.0</td>
+          <td>9.0</td>
+          <td>6.0</td>
+          <td>6.0</td>
+          <td class="final-score">6.65</td>
+          <td><span class="badge badge-high">Alta</span></td>
+          <td class="col-location">Petrolina, PE</td>
+        </tr>
+        <tr class="row-top">
+          <td>5</td>
+          <td class="col-name">Aline Pinto dos Santos</td>
+          <td>6.0</td>
+          <td>9.0</td>
+          <td>4.0</td>
+          <td>7.0</td>
+          <td class="final-score">6.20</td>
+          <td><span class="badge badge-high">Alta</span></td>
+          <td class="col-location">Bayer (Vínc. BA)</td>
+        </tr>
+        <tr class="row-top">
+          <td>6</td>
+          <td class="col-name">Rafael Santiago da Costa</td>
+          <td>6.0</td>
+          <td>8.0</td>
+          <td>5.0</td>
+          <td>6.0</td>
+          <td class="final-score">6.00</td>
+          <td><span class="badge badge-high">Alta</span></td>
+          <td class="col-location">Ceará</td>
+        </tr>
+
+        <!-- Mid Tier 7-15 - Média Aderência -->
+        <tr class="row-mid">
+          <td>7</td>
+          <td class="col-name">Thiago Alberto Ortiz</td>
+          <td>7.0</td>
+          <td>9.0</td>
+          <td>1.0</td>
+          <td>8.0</td>
+          <td class="final-score">5.85</td>
+          <td><span class="badge badge-medium">Média</span></td>
+          <td class="col-location">Umuarama, PR</td>
+        </tr>
+        <tr class="row-mid">
+          <td>8</td>
+          <td class="col-name">Washington B. de Lima</td>
+          <td>4.0</td>
+          <td>5.0</td>
+          <td>5.0</td>
+          <td>7.0</td>
+          <td class="final-score">5.50</td>
+          <td><span class="badge badge-medium">Média</span></td>
+          <td class="col-location">C. Grande, PB</td>
+        </tr>
+        <tr class="row-mid">
+          <td>9</td>
+          <td class="col-name">Juliano Quarteroli Silva</td>
+          <td>7.0</td>
+          <td>9.0</td>
+          <td>2.0</td>
+          <td>6.0</td>
+          <td class="final-score">5.45</td>
+          <td><span class="badge badge-medium">Média</span></td>
+          <td class="col-location">Limeira, SP</td>
+        </tr>
+        <tr class="row-mid">
+          <td>10</td>
+          <td class="col-name">Alexandre M. R. F. Jardim</td>
+          <td>5.0</td>
+          <td>7.0</td>
+          <td>3.0</td>
+          <td>7.0</td>
+          <td class="final-score">5.40</td>
+          <td><span class="badge badge-medium">Média</span></td>
+          <td class="col-location">Rio Claro, SP</td>
+        </tr>
+        <tr class="row-mid">
+          <td>11</td>
+          <td class="col-name">Gabriel Soares Miranda</td>
+          <td>7.0</td>
+          <td>8.0</td>
+          <td>3.0</td>
+          <td>5.0</td>
+          <td class="final-score">5.25</td>
+          <td><span class="badge badge-medium">Média</span></td>
+          <td class="col-location">Brasília, DF</td>
+        </tr>
+        <tr class="row-mid">
+          <td>12</td>
+          <td class="col-name">Gustavo dos Santos Cotrim</td>
+          <td>1.0</td>
+          <td>5.0</td>
+          <td>2.0</td>
+          <td>10.0</td>
+          <td class="final-score">5.05</td>
+          <td><span class="badge badge-medium">Média</span></td>
+          <td class="col-location">Paraná / SP</td>
+        </tr>
+        <tr class="row-mid">
+          <td>13</td>
+          <td class="col-name">Alessandro Sabino da Silva</td>
+          <td>4.0</td>
+          <td>6.0</td>
+          <td>1.0</td>
+          <td>8.0</td>
+          <td class="final-score">4.80</td>
+          <td><span class="badge badge-medium">Média</span></td>
+          <td class="col-location">Alta Floresta, MT</td>
+        </tr>
+        <tr class="row-mid">
+          <td>14</td>
+          <td class="col-name">Fabricio Moreira Sobreira</td>
+          <td>5.0</td>
+          <td>9.0</td>
+          <td>1.0</td>
+          <td>6.0</td>
+          <td class="final-score">4.75</td>
+          <td><span class="badge badge-medium">Média</span></td>
+          <td class="col-location">Araquari, SC</td>
+        </tr>
+        <tr class="row-mid">
+          <td>15</td>
+          <td class="col-name">Felipe Augusto A. Brige</td>
+          <td>4.0</td>
+          <td>8.0</td>
+          <td>3.0</td>
+          <td>5.0</td>
+          <td class="final-score">4.65</td>
+          <td><span class="badge badge-medium">Média</span></td>
+          <td class="col-location">Brasília, DF</td>
+        </tr>
+
+        <!-- Low Tier 16-20 - Baixa Aderência -->
+        <tr class="row-low">
+          <td>16</td>
+          <td class="col-name">Mariana Aguiar Silva</td>
+          <td>4.0</td>
+          <td>8.0</td>
+          <td>3.0</td>
+          <td>4.0</td>
+          <td class="final-score">4.30</td>
+          <td><span class="badge badge-low">Baixa</span></td>
+          <td class="col-location">Catalão, GO</td>
+        </tr>
+        <tr class="row-low">
+          <td>17</td>
+          <td class="col-name">Flávia C. Meirelles</td>
+          <td>1.0</td>
+          <td>8.0</td>
+          <td>2.0</td>
+          <td>6.0</td>
+          <td class="final-score">4.10</td>
+          <td><span class="badge badge-low">Baixa</span></td>
+          <td class="col-location">São Paulo</td>
+        </tr>
+        <tr class="row-low">
+          <td>18</td>
+          <td class="col-name">Joana Graciela Hanauer</td>
+          <td>5.0</td>
+          <td>8.0</td>
+          <td>1.0</td>
+          <td>4.0</td>
+          <td class="final-score">3.90</td>
+          <td><span class="badge badge-low">Baixa</span></td>
+          <td class="col-location">Passo Fundo, RS</td>
+        </tr>
+        <tr class="row-low">
+          <td>19</td>
+          <td class="col-name">Leandro Barbosa Pimenta</td>
+          <td>1.0</td>
+          <td>7.0</td>
+          <td>3.0</td>
+          <td>5.0</td>
+          <td class="final-score">3.90</td>
+          <td><span class="badge badge-low">Baixa</span></td>
+          <td class="col-location">Goiás (Embrapa)</td>
+        </tr>
+        <tr class="row-low">
+          <td>20</td>
+          <td class="col-name">Luiz Gustavo M. de Souza</td>
+          <td>1.0</td>
+          <td>8.0</td>
+          <td>1.0</td>
+          <td>5.0</td>
+          <td class="final-score">3.45</td>
+          <td><span class="badge badge-low">Baixa</span></td>
+          <td class="col-location">Botucatu, SP</td>
+        </tr>
+      </tbody>
+    </table>
+  
+
+</body></html>
